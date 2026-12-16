@@ -17,18 +17,7 @@ public class Main {
     public static void main(String[] args) {
         biblioteca = new Biblioteca("Biblioteca Municipal de Xabia");
 
-        quijote = new Libro("El Quijote", "Miguel de Cervantes", "978-84-376-0494-7", 1605);
-        sombraDelViento = new Libro("La sombra del viento", "Carlos Ruiz Zafon", "978-84-08-04364-5", 2001);
-        manolitoGafotas = new Libro("Manolito Gafotas", "Elvira Lindo", "978-84-204-4808-1", 1994);
-        dragonDeXabia = new Libro("El dragon de Xabia", "Marta Sendra", "978-84-123-4567-0", 2025);
-        codigoLimpio = new Libro("Codigo limpio", "Robert C. Martin", "978-84-415-3210-6", 2012);
-        maresMarinaAlta = new Libro("Mares de la Marina Alta", "Pere Llorca", "978-84-999-0001-2", 2026);
-        biblioteca.addLibro(quijote);
-        biblioteca.addLibro(sombraDelViento);
-        biblioteca.addLibro(manolitoGafotas);
-        biblioteca.addLibro(dragonDeXabia);
-        biblioteca.addLibro(codigoLimpio);
-        biblioteca.addLibro(maresMarinaAlta);
+        crearLibros();
 
         ana = new Socio("Ana", "Garcia Pons", "11111111A", new Contacto("600111222", "ana@correo.es"), 34);
         leo = new Socio("Leo", "Marti Ferrer", "22222222B", new Contacto("600333444", "leo@correo.es"), 11);
@@ -56,5 +45,20 @@ public class Main {
         }
 
         biblioteca.informe(50);
+    }
+
+    private static void crearLibros() {
+        quijote = new Libro("El Quijote", "Miguel de Cervantes", "978-84-376-0494-7", 1605);
+        sombraDelViento = new Libro("La sombra del viento", "Carlos Ruiz Zafon", "978-84-08-04364-5", 2001);
+        manolitoGafotas = new Libro("Manolito Gafotas", "Elvira Lindo", "978-84-204-4808-1", 1994);
+        dragonDeXabia = new Libro("El dragon de Xabia", "Marta Sendra", "978-84-123-4567-0", 2025);
+        codigoLimpio = new Libro("Codigo limpio", "Robert C. Martin", "978-84-415-3210-6", 2012);
+        maresMarinaAlta = new Libro("Mares de la Marina Alta", "Pere Llorca", "978-84-999-0001-2", 2026);
+        biblioteca.addLibro(quijote);
+        biblioteca.addLibro(sombraDelViento);
+        biblioteca.addLibro(manolitoGafotas);
+        biblioteca.addLibro(dragonDeXabia);
+        biblioteca.addLibro(codigoLimpio);
+        biblioteca.addLibro(maresMarinaAlta);
     }
 }
