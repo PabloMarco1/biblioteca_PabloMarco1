@@ -13,73 +13,72 @@ public class Biblioteca {
         this.nombre = nombre;
     }
 
-    public void addLibro(Libro l) {
-        libros.add(l);
+    public void addLibro(Libro libro) {
+        libros.add(libro);
     }
 
-    public void addSocio(Socio s) {
-        socios.add(s);
+    public void addSocio(Socio socio) {
+        socios.add(socio);
     }
 
     public Libro buscarPorTitulo(String titulo) {
-        for (Libro l : libros) {
-            if (l.getT() == titulo) {
-                return l;
+        for (Libro libro : libros) {
+            if (libro.getTitulo() == titulo) {
+                return libro;
             }
         }
         return null;
     }
 
-    public boolean prestar(Libro l, Socio s, int dia) {
-        int cont = 0;
-        for (Prestamo p : prestamos) {
-            if (p.getS().getDni().equals(s.getDni())) {
-                cont++;
+    public boolean prestar(Libro libro, Socio socio, int dia) {
+        int prestamosDelSocio = 0;
+        for (Prestamo prestamo : prestamos) {
+            if (prestamo.getSocio().getDni().equals(socio.getDni())) {
+                prestamosDelSocio++;
             }
         }
-        if (l.isPrestado() == true) {
-            System.out.println("ERROR: " + l.getT() + " ya esta prestado");
+        if (libro.isPrestado() == true) {
+            System.out.println("ERROR: " + libro.getTitulo() + " ya esta prestado");
             return false;
         }
-        if (!(cont < s.max())) {
-            System.out.println("ERROR: " + s.getNombre() + " ha llegado al maximo de prestamos");
+        if (!(prestamosDelSocio < socio.maxPrestamos())) {
+            System.out.println("ERROR: " + socio.getNombre() + " ha llegado al maximo de prestamos");
             return false;
         }
-        l.setPrestado(true);
-        prestamos.add(new Prestamo(l, s, dia));
-        System.out.println("Prestamo: " + l.getT() + " -> " + s.getNombre() + " " + s.getApellidos());
+        libro.setPrestado(true);
+        prestamos.add(new Prestamo(libro, socio, dia));
+        System.out.println("Prestamo: " + libro.getTitulo() + " -> " + socio.getNombre() + " " + socio.getApellidos());
         return true;
     }
 
-    public double devolver(Libro l, int hoy) {
-        Prestamo enc = null;
-        for (Prestamo p : prestamos) {
-            if (p.getL() == l) {
-                enc = p;
+    public double devolver(Libro libro, int hoy) {
+        Prestamo prestamoEncontrado = null;
+        for (Prestamo prestamo : prestamos) {
+            if (prestamo.getLibro() == libro) {
+                prestamoEncontrado = prestamo;
             }
         }
-        if (enc == null) {
-            System.out.println("ERROR: " + l.getT() + " no esta prestado");
+        if (prestamoEncontrado == null) {
+            System.out.println("ERROR: " + libro.getTitulo() + " no esta prestado");
             return 0;
         }
-        // calcular multa
-        int x = hoy - enc.getD();
-        double m = 0;
-        if (x > 15) {
-            m = (x - 15) * 0.25;
-            if (m > 5) {
-                m = 5;
+        int dias = hoy - prestamoEncontrado.getDiaInicio();
+        double multa = 0;
+        if (dias > 15) {
+            multa = (dias - 15) * 0.25;
+            if (multa > 5) {
+                multa = 5;
             }
         }
-        prestamos.remove(enc);
-        historico.add(enc);
-        l.setPrestado(false);
-        System.out.println("Devolucion: " + l.getT() + " (" + x + " dias) multa: " + m);
-        return m;
+        prestamos.remove(prestamoEncontrado);
+        historico.add(prestamoEncontrado);
+        libro.setPrestado(false);
+        System.out.println("Devolucion: " + libro.getTitulo() + " (" + dias + " dias) multa: " + multa);
+        return multa;
     }
 
-    public boolean esNovedad(Libro l) {
-        return l.getAnyo() >= 2025;
+    public boolean esNovedad(Libro libro) {
+        return libro.getAnyo() >= 2025;
     }
 
     public void informe(int hoy) {
@@ -87,54 +86,53 @@ public class Biblioteca {
         System.out.println("==============================");
         System.out.println("INFORME " + nombre + " - dia " + hoy);
         System.out.println("==============================");
-        int disp = 0;
-        int prest = 0;
-        for (Libro l : libros) {
-            if (l.isPrestado()) {
-                prest++;
+        int disponibles = 0;
+        int prestados = 0;
+        for (Libro libro : libros) {
+            if (libro.isPrestado()) {
+                prestados++;
             } else {
-                disp++;
+                disponibles++;
             }
         }
-        System.out.println("Libros: " + libros.size() + " (disponibles: " + disp + ", prestados: " + prest + ")");
+        System.out.println("Libros: " + libros.size() + " (disponibles: " + disponibles + ", prestados: " + prestados + ")");
         System.out.println("--- Prestamos activos ---");
-        double total = 0;
-        for (Prestamo p : prestamos) {
-            // calcular multa
-            int x = hoy - p.getD();
-            double m = 0;
-            if (x > 15) {
-                m = (x - 15) * 0.25;
-                if (m > 5) {
-                    m = 5;
+        double multasPendientes = 0;
+        for (Prestamo prestamo : prestamos) {
+            int dias = hoy - prestamo.getDiaInicio();
+            double multa = 0;
+            if (dias > 15) {
+                multa = (dias - 15) * 0.25;
+                if (multa > 5) {
+                    multa = 5;
                 }
             }
-            total = total + m;
-            System.out.println(p.getL().getT() + " | " + p.getS().getNombre() + " " + p.getS().getApellidos()
-                    + " | " + x + " dias | multa: " + m);
+            multasPendientes = multasPendientes + multa;
+            System.out.println(prestamo.getLibro().getTitulo() + " | " + prestamo.getSocio().getNombre() + " " + prestamo.getSocio().getApellidos()
+                    + " | " + dias + " dias | multa: " + multa);
         }
-        System.out.println("Multas pendientes: " + total);
+        System.out.println("Multas pendientes: " + multasPendientes);
         System.out.println("--- Novedades disponibles ---");
-        for (Libro l : libros) {
-            if (esNovedad(l) && !l.isPrestado()) {
-                System.out.println(l.getT() + " (" + l.getAutor() + ", " + l.getAnyo() + ")");
+        for (Libro libro : libros) {
+            if (esNovedad(libro) && !libro.isPrestado()) {
+                System.out.println(libro.getTitulo() + " (" + libro.getAutor() + ", " + libro.getAnyo() + ")");
             }
         }
         System.out.println("--- Socios ---");
-        int inf = 0;
-        int adu = 0;
-        for (Socio s : socios) {
-            if (s.getEdad() < 14) {
-                inf++;
+        int infantiles = 0;
+        int adultos = 0;
+        for (Socio socio : socios) {
+            if (socio.getEdad() < 14) {
+                infantiles++;
             } else {
-                adu++;
+                adultos++;
             }
         }
-        System.out.println("Infantiles: " + inf + " | Adultos: " + adu);
+        System.out.println("Infantiles: " + infantiles + " | Adultos: " + adultos);
         System.out.println("Devoluciones registradas: " + historico.size());
     }
 
-    private void imprimirLibro(Libro l) {
-        System.out.println(l.getT() + " (" + l.getAutor() + ")");
+    private void imprimirLibro(Libro libro) {
+        System.out.println(libro.getTitulo() + " (" + libro.getAutor() + ")");
     }
 }
