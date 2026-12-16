@@ -62,7 +62,7 @@ public class Biblioteca {
             System.out.println("ERROR: " + libro.getTitulo() + " no esta prestado");
             return 0;
         }
-        int dias = hoy - prestamoEncontrado.getDiaInicio();
+        int dias = calcularDias(prestamoEncontrado, hoy);
         double multa = 0;
         if (dias > Prestamo.DIAS_SIN_MULTA) {
             multa = (dias - Prestamo.DIAS_SIN_MULTA) * Prestamo.MULTA_POR_DIA;
@@ -75,6 +75,10 @@ public class Biblioteca {
         libro.setPrestado(false);
         System.out.println("Devolucion: " + libro.getTitulo() + " (" + dias + " dias) multa: " + multa);
         return multa;
+    }
+
+    private int calcularDias(Prestamo prestamo, int hoy) {
+        return hoy - prestamo.getDiaInicio();
     }
 
     public boolean esNovedad(Libro libro) {
@@ -98,7 +102,7 @@ public class Biblioteca {
         System.out.println("--- Prestamos activos ---");
         double multasPendientes = 0;
         for (Prestamo prestamo : prestamos) {
-            int dias = hoy - prestamo.getDiaInicio();
+            int dias = calcularDias(prestamo, hoy);
             double multa = 0;
             if (dias > Prestamo.DIAS_SIN_MULTA) {
                 multa = (dias - Prestamo.DIAS_SIN_MULTA) * Prestamo.MULTA_POR_DIA;
