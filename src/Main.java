@@ -19,9 +19,9 @@ public class Main {
         biblioteca.addLibro(codigoLimpio);
         biblioteca.addLibro(maresMarinaAlta);
 
-        Socio ana = new Socio("Ana", "Garcia Pons", "11111111A", "600111222", "ana@correo.es", 34);
-        Socio leo = new Socio("Leo", "Marti Ferrer", "22222222B", "600333444", "leo@correo.es", 11);
-        Socio nuria = new Socio("Nuria", "Bolufer Vives", "33333333C", "600555666", "nuria@correo.es", 52);
+        Socio ana = new Socio("Ana", "Garcia Pons", "11111111A", new Contacto("600111222", "ana@correo.es"), 34);
+        Socio leo = new Socio("Leo", "Marti Ferrer", "22222222B", new Contacto("600333444", "leo@correo.es"), 11);
+        Socio nuria = new Socio("Nuria", "Bolufer Vives", "33333333C", new Contacto("600555666", "nuria@correo.es"), 52);
         biblioteca.addSocio(ana);
         biblioteca.addSocio(leo);
         biblioteca.addSocio(nuria);

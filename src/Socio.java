@@ -11,12 +11,12 @@ public class Socio {
     private String email;
     private int edad;
 
-    public Socio(String nombre, String apellidos, String dni, String telefono, String email, int edad) {
+    public Socio(String nombre, String apellidos, String dni, Contacto contacto, int edad) {
         this.nombre = nombre;
         this.apellidos = apellidos;
         this.dni = dni;
-        this.telefono = telefono;
-        this.email = email;
+        this.telefono = contacto.getTelefono();
+        this.email = contacto.getEmail();
         this.edad = edad;
     }
 
