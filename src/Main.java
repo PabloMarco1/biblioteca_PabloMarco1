@@ -21,17 +21,7 @@ public class Main {
 
         crearSocios();
 
-        double recaudado = 0;
-        biblioteca.prestar(quijote, ana, 1);
-        biblioteca.prestar(manolitoGafotas, leo, 5);
-        biblioteca.prestar(quijote, nuria, 9);
-        recaudado = recaudado + biblioteca.devolver(quijote, 20);
-        biblioteca.prestar(codigoLimpio, ana, 22);
-        biblioteca.prestar(dragonDeXabia, leo, 24);
-        biblioteca.prestar(maresMarinaAlta, leo, 25);
-        recaudado = recaudado + biblioteca.devolver(manolitoGafotas, 40);
-        recaudado = recaudado + biblioteca.devolver(sombraDelViento, 41);
-        System.out.println("Recaudado en multas: " + recaudado);
+        realizarPrestamos();
 
         Libro buscado = biblioteca.buscarPorTitulo("La sombra del viento");
         if (buscado != null) {
@@ -64,5 +54,19 @@ public class Main {
         biblioteca.addSocio(ana);
         biblioteca.addSocio(leo);
         biblioteca.addSocio(nuria);
+    }
+
+    private static void realizarPrestamos() {
+        double recaudado = 0;
+        biblioteca.prestar(quijote, ana, 1);
+        biblioteca.prestar(manolitoGafotas, leo, 5);
+        biblioteca.prestar(quijote, nuria, 9);
+        recaudado = recaudado + biblioteca.devolver(quijote, 20);
+        biblioteca.prestar(codigoLimpio, ana, 22);
+        biblioteca.prestar(dragonDeXabia, leo, 24);
+        biblioteca.prestar(maresMarinaAlta, leo, 25);
+        recaudado = recaudado + biblioteca.devolver(manolitoGafotas, 40);
+        recaudado = recaudado + biblioteca.devolver(sombraDelViento, 41);
+        System.out.println("Recaudado en multas: " + recaudado);
     }
 }
