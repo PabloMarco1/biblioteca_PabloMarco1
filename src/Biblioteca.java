@@ -41,7 +41,7 @@ public class Biblioteca {
             System.out.println("ERROR: " + l.getTitulo() + " ya esta prestado");
             return false;
         }
-        if (!(cont < s.max())) {
+        if (!(cont < s.maxPrestamos())) {
             System.out.println("ERROR: " + s.getNombre() + " ha llegado al maximo de prestamos");
             return false;
         }
