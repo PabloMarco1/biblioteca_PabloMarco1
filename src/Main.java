@@ -23,11 +23,7 @@ public class Main {
 
         realizarPrestamos();
 
-        Libro buscado = biblioteca.buscarPorTitulo("La sombra del viento");
-        if (buscado != null) {
-            System.out.println("Encontrado: " + buscado.getTitulo() + " de " + buscado.getAutor());
-            biblioteca.prestar(buscado, nuria, 42);
-        }
+        buscarLibro();
 
         biblioteca.informe(50);
     }
@@ -68,5 +64,13 @@ public class Main {
         recaudado = recaudado + biblioteca.devolver(manolitoGafotas, 40);
         recaudado = recaudado + biblioteca.devolver(sombraDelViento, 41);
         System.out.println("Recaudado en multas: " + recaudado);
+    }
+
+    private static void buscarLibro() {
+        Libro buscado = biblioteca.buscarPorTitulo("La sombra del viento");
+        if (buscado != null) {
+            System.out.println("Encontrado: " + buscado.getTitulo() + " de " + buscado.getAutor());
+            biblioteca.prestar(buscado, nuria, 42);
+        }
     }
 }
