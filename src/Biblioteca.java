@@ -73,16 +73,7 @@ public class Biblioteca {
 
     public void informe(int hoy) {
         imprimirCabecera(hoy);
-        int disponibles = 0;
-        int prestados = 0;
-        for (Libro libro : libros) {
-            if (libro.isPrestado()) {
-                prestados++;
-            } else {
-                disponibles++;
-            }
-        }
-        System.out.println("Libros: " + libros.size() + " (disponibles: " + disponibles + ", prestados: " + prestados + ")");
+        imprimirLibros();
         System.out.println("--- Prestamos activos ---");
         double multasPendientes = 0;
         for (Prestamo prestamo : prestamos) {
@@ -117,5 +108,18 @@ public class Biblioteca {
         System.out.println("==============================");
         System.out.println("INFORME " + nombre + " - dia " + hoy);
         System.out.println("==============================");
+    }
+
+    private void imprimirLibros() {
+        int disponibles = 0;
+        int prestados = 0;
+        for (Libro libro : libros) {
+            if (libro.isPrestado()) {
+                prestados++;
+            } else {
+                disponibles++;
+            }
+        }
+        System.out.println("Libros: " + libros.size() + " (disponibles: " + disponibles + ", prestados: " + prestados + ")");
     }
 }
