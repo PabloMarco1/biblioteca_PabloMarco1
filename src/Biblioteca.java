@@ -72,9 +72,21 @@ public class Biblioteca {
     }
 
     public void informe(int hoy) {
+        imprimirCabecera(hoy);
+        imprimirLibros();
+        imprimirPrestamos(hoy);
+        imprimirNovedades();
+        imprimirSocios();
+        System.out.println("Devoluciones registradas: " + historico.size());
+    }
+
+    private void imprimirCabecera(int hoy) {
         System.out.println("==============================");
         System.out.println("INFORME " + nombre + " - dia " + hoy);
         System.out.println("==============================");
+    }
+
+    private void imprimirLibros() {
         int disponibles = 0;
         int prestados = 0;
         for (Libro libro : libros) {
@@ -85,6 +97,9 @@ public class Biblioteca {
             }
         }
         System.out.println("Libros: " + libros.size() + " (disponibles: " + disponibles + ", prestados: " + prestados + ")");
+    }
+
+    private void imprimirPrestamos(int hoy) {
         System.out.println("--- Prestamos activos ---");
         double multasPendientes = 0;
         for (Prestamo prestamo : prestamos) {
@@ -95,12 +110,18 @@ public class Biblioteca {
                     + " | " + dias + " dias | multa: " + multa);
         }
         System.out.println("Multas pendientes: " + multasPendientes);
+    }
+
+    private void imprimirNovedades() {
         System.out.println("--- Novedades disponibles ---");
         for (Libro libro : libros) {
             if (libro.esNovedad() && !libro.isPrestado()) {
                 System.out.println(libro.getTitulo() + " (" + libro.getAutor() + ", " + libro.getAnyo() + ")");
             }
         }
+    }
+
+    private void imprimirSocios() {
         System.out.println("--- Socios ---");
         int infantiles = 0;
         int adultos = 0;
@@ -112,6 +133,5 @@ public class Biblioteca {
             }
         }
         System.out.println("Infantiles: " + infantiles + " | Adultos: " + adultos);
-        System.out.println("Devoluciones registradas: " + historico.size());
     }
 }
