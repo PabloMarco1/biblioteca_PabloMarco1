@@ -75,12 +75,7 @@ public class Biblioteca {
         imprimirCabecera(hoy);
         imprimirLibros();
         imprimirPrestamos(hoy);
-        System.out.println("--- Novedades disponibles ---");
-        for (Libro libro : libros) {
-            if (libro.esNovedad() && !libro.isPrestado()) {
-                System.out.println(libro.getTitulo() + " (" + libro.getAutor() + ", " + libro.getAnyo() + ")");
-            }
-        }
+        imprimirNovedades();
         System.out.println("--- Socios ---");
         int infantiles = 0;
         int adultos = 0;
@@ -125,5 +120,14 @@ public class Biblioteca {
                     + " | " + dias + " dias | multa: " + multa);
         }
         System.out.println("Multas pendientes: " + multasPendientes);
+    }
+
+    private void imprimirNovedades() {
+        System.out.println("--- Novedades disponibles ---");
+        for (Libro libro : libros) {
+            if (libro.esNovedad() && !libro.isPrestado()) {
+                System.out.println(libro.getTitulo() + " (" + libro.getAutor() + ", " + libro.getAnyo() + ")");
+            }
+        }
     }
 }
