@@ -25,4 +25,19 @@ public class Prestamo {
     public int getDiaInicio() {
         return diaInicio;
     }
+
+    public int calcularDias(int hoy) {
+        return hoy - diaInicio;
+    }
+
+    public static double calcularMulta(int dias) {
+        double multa = 0;
+        if (dias > DIAS_SIN_MULTA) {
+            multa = (dias - DIAS_SIN_MULTA) * MULTA_POR_DIA;
+            if (multa > MULTA_MAXIMA) {
+                multa = MULTA_MAXIMA;
+            }
+        }
+        return multa;
+    }
 }
