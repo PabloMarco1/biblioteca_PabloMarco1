@@ -130,8 +130,4 @@ public class Biblioteca {
         System.out.println("Infantiles: " + infantiles + " | Adultos: " + adultos);
         System.out.println("Devoluciones registradas: " + historico.size());
     }
-
-    private void imprimirLibro(Libro libro) {
-        System.out.println(libro.getTitulo() + " (" + libro.getAutor() + ")");
-    }
 }
