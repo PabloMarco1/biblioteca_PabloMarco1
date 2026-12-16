@@ -64,10 +64,10 @@ public class Biblioteca {
         }
         int dias = hoy - prestamoEncontrado.getDiaInicio();
         double multa = 0;
-        if (dias > 15) {
-            multa = (dias - 15) * 0.25;
-            if (multa > 5) {
-                multa = 5;
+        if (dias > Prestamo.DIAS_SIN_MULTA) {
+            multa = (dias - Prestamo.DIAS_SIN_MULTA) * Prestamo.MULTA_POR_DIA;
+            if (multa > Prestamo.MULTA_MAXIMA) {
+                multa = Prestamo.MULTA_MAXIMA;
             }
         }
         prestamos.remove(prestamoEncontrado);
@@ -100,10 +100,10 @@ public class Biblioteca {
         for (Prestamo prestamo : prestamos) {
             int dias = hoy - prestamo.getDiaInicio();
             double multa = 0;
-            if (dias > 15) {
-                multa = (dias - 15) * 0.25;
-                if (multa > 5) {
-                    multa = 5;
+            if (dias > Prestamo.DIAS_SIN_MULTA) {
+                multa = (dias - Prestamo.DIAS_SIN_MULTA) * Prestamo.MULTA_POR_DIA;
+                if (multa > Prestamo.MULTA_MAXIMA) {
+                    multa = Prestamo.MULTA_MAXIMA;
                 }
             }
             multasPendientes = multasPendientes + multa;
