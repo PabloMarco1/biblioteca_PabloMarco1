@@ -19,12 +19,7 @@ public class Main {
 
         crearLibros();
 
-        ana = new Socio("Ana", "Garcia Pons", "11111111A", new Contacto("600111222", "ana@correo.es"), 34);
-        leo = new Socio("Leo", "Marti Ferrer", "22222222B", new Contacto("600333444", "leo@correo.es"), 11);
-        nuria = new Socio("Nuria", "Bolufer Vives", "33333333C", new Contacto("600555666", "nuria@correo.es"), 52);
-        biblioteca.addSocio(ana);
-        biblioteca.addSocio(leo);
-        biblioteca.addSocio(nuria);
+        crearSocios();
 
         double recaudado = 0;
         biblioteca.prestar(quijote, ana, 1);
@@ -60,5 +55,14 @@ public class Main {
         biblioteca.addLibro(dragonDeXabia);
         biblioteca.addLibro(codigoLimpio);
         biblioteca.addLibro(maresMarinaAlta);
+    }
+
+    private static void crearSocios() {
+        ana = new Socio("Ana", "Garcia Pons", "11111111A", new Contacto("600111222", "ana@correo.es"), 34);
+        leo = new Socio("Leo", "Marti Ferrer", "22222222B", new Contacto("600333444", "leo@correo.es"), 11);
+        nuria = new Socio("Nuria", "Bolufer Vives", "33333333C", new Contacto("600555666", "nuria@correo.es"), 52);
+        biblioteca.addSocio(ana);
+        biblioteca.addSocio(leo);
+        biblioteca.addSocio(nuria);
     }
 }
