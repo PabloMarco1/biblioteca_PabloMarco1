@@ -74,16 +74,7 @@ public class Biblioteca {
     public void informe(int hoy) {
         imprimirCabecera(hoy);
         imprimirLibros();
-        System.out.println("--- Prestamos activos ---");
-        double multasPendientes = 0;
-        for (Prestamo prestamo : prestamos) {
-            int dias = prestamo.calcularDias(hoy);
-            double multa = Prestamo.calcularMulta(dias);
-            multasPendientes = multasPendientes + multa;
-            System.out.println(prestamo.getLibro().getTitulo() + " | " + prestamo.getSocio().getNombre() + " " + prestamo.getSocio().getApellidos()
-                    + " | " + dias + " dias | multa: " + multa);
-        }
-        System.out.println("Multas pendientes: " + multasPendientes);
+        imprimirPrestamos(hoy);
         System.out.println("--- Novedades disponibles ---");
         for (Libro libro : libros) {
             if (libro.esNovedad() && !libro.isPrestado()) {
@@ -121,5 +112,18 @@ public class Biblioteca {
             }
         }
         System.out.println("Libros: " + libros.size() + " (disponibles: " + disponibles + ", prestados: " + prestados + ")");
+    }
+
+    private void imprimirPrestamos(int hoy) {
+        System.out.println("--- Prestamos activos ---");
+        double multasPendientes = 0;
+        for (Prestamo prestamo : prestamos) {
+            int dias = prestamo.calcularDias(hoy);
+            double multa = Prestamo.calcularMulta(dias);
+            multasPendientes = multasPendientes + multa;
+            System.out.println(prestamo.getLibro().getTitulo() + " | " + prestamo.getSocio().getNombre() + " " + prestamo.getSocio().getApellidos()
+                    + " | " + dias + " dias | multa: " + multa);
+        }
+        System.out.println("Multas pendientes: " + multasPendientes);
     }
 }
