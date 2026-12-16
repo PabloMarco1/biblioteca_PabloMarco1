@@ -3,7 +3,6 @@ public class Libro {
     private String titulo;
     private String autor;
     private String isbn;
-    // numero de paginas
     private int anyo;
     private boolean prestado;
 

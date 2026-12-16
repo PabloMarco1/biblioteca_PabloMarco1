@@ -62,7 +62,6 @@ public class Biblioteca {
             System.out.println("ERROR: " + libro.getTitulo() + " no esta prestado");
             return 0;
         }
-        // calcular multa
         int dias = hoy - prestamoEncontrado.getDiaInicio();
         double multa = 0;
         if (dias > 15) {
@@ -100,7 +99,6 @@ public class Biblioteca {
         System.out.println("--- Prestamos activos ---");
         double multasPendientes = 0;
         for (Prestamo prestamo : prestamos) {
-            // calcular multa
             int dias = hoy - prestamo.getDiaInicio();
             double multa = 0;
             if (dias > 15) {

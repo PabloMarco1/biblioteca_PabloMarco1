@@ -40,7 +40,6 @@ public class Socio {
         return edad;
     }
 
-    // devuelve el maximo
     public int maxPrestamos() {
         if (edad < 14) {
             return 2;
