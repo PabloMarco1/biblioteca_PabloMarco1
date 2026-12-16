@@ -86,10 +86,6 @@ public class Biblioteca {
         return multa;
     }
 
-    public boolean esNovedad(Libro libro) {
-        return libro.getAnyo() >= Libro.ANYO_NOVEDAD;
-    }
-
     public void informe(int hoy) {
         System.out.println("==============================");
         System.out.println("INFORME " + nombre + " - dia " + hoy);
@@ -116,7 +112,7 @@ public class Biblioteca {
         System.out.println("Multas pendientes: " + multasPendientes);
         System.out.println("--- Novedades disponibles ---");
         for (Libro libro : libros) {
-            if (esNovedad(libro) && !libro.isPrestado()) {
+            if (libro.esNovedad() && !libro.isPrestado()) {
                 System.out.println(libro.getTitulo() + " (" + libro.getAutor() + ", " + libro.getAnyo() + ")");
             }
         }

@@ -32,6 +32,10 @@ public class Libro {
         return anyo;
     }
 
+    public boolean esNovedad() {
+        return anyo >= ANYO_NOVEDAD;
+    }
+
     public boolean isPrestado() {
         return prestado;
     }
