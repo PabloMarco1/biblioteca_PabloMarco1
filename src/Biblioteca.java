@@ -62,7 +62,20 @@ public class Biblioteca {
             System.out.println("ERROR: " + libro.getTitulo() + " no esta prestado");
             return 0;
         }
-        int dias = hoy - prestamoEncontrado.getDiaInicio();
+        int dias = calcularDias(prestamoEncontrado, hoy);
+        double multa = calcularMulta(dias);
+        prestamos.remove(prestamoEncontrado);
+        historico.add(prestamoEncontrado);
+        libro.setPrestado(false);
+        System.out.println("Devolucion: " + libro.getTitulo() + " (" + dias + " dias) multa: " + multa);
+        return multa;
+    }
+
+    private int calcularDias(Prestamo prestamo, int hoy) {
+        return hoy - prestamo.getDiaInicio();
+    }
+
+    private double calcularMulta(int dias) {
         double multa = 0;
         if (dias > Prestamo.DIAS_SIN_MULTA) {
             multa = (dias - Prestamo.DIAS_SIN_MULTA) * Prestamo.MULTA_POR_DIA;
@@ -70,10 +83,6 @@ public class Biblioteca {
                 multa = Prestamo.MULTA_MAXIMA;
             }
         }
-        prestamos.remove(prestamoEncontrado);
-        historico.add(prestamoEncontrado);
-        libro.setPrestado(false);
-        System.out.println("Devolucion: " + libro.getTitulo() + " (" + dias + " dias) multa: " + multa);
         return multa;
     }
 
@@ -98,14 +107,8 @@ public class Biblioteca {
         System.out.println("--- Prestamos activos ---");
         double multasPendientes = 0;
         for (Prestamo prestamo : prestamos) {
-            int dias = hoy - prestamo.getDiaInicio();
-            double multa = 0;
-            if (dias > Prestamo.DIAS_SIN_MULTA) {
-                multa = (dias - Prestamo.DIAS_SIN_MULTA) * Prestamo.MULTA_POR_DIA;
-                if (multa > Prestamo.MULTA_MAXIMA) {
-                    multa = Prestamo.MULTA_MAXIMA;
-                }
-            }
+            int dias = calcularDias(prestamo, hoy);
+            double multa = calcularMulta(dias);
             multasPendientes = multasPendientes + multa;
             System.out.println(prestamo.getLibro().getTitulo() + " | " + prestamo.getSocio().getNombre() + " " + prestamo.getSocio().getApellidos()
                     + " | " + dias + " dias | multa: " + multa);
