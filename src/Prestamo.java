@@ -25,4 +25,8 @@ public class Prestamo {
     public int getDiaInicio() {
         return diaInicio;
     }
+
+    public int calcularDias(int hoy) {
+        return hoy - diaInicio;
+    }
 }
