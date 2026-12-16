@@ -1,3 +1,6 @@
+// Los números de Main son datos de ejemplo (años, días, edades), no reglas de la biblioteca:
+// no se convierten en constantes y se suprime aquí el aviso de número mágico.
+@SuppressWarnings("MagicNumber")
 public class Main {
 
     public static void main(String[] args) {
