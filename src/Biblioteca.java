@@ -63,13 +63,7 @@ public class Biblioteca {
             return 0;
         }
         int dias = calcularDias(prestamoEncontrado, hoy);
-        double multa = 0;
-        if (dias > Prestamo.DIAS_SIN_MULTA) {
-            multa = (dias - Prestamo.DIAS_SIN_MULTA) * Prestamo.MULTA_POR_DIA;
-            if (multa > Prestamo.MULTA_MAXIMA) {
-                multa = Prestamo.MULTA_MAXIMA;
-            }
-        }
+        double multa = calcularMulta(dias);
         prestamos.remove(prestamoEncontrado);
         historico.add(prestamoEncontrado);
         libro.setPrestado(false);
@@ -79,6 +73,17 @@ public class Biblioteca {
 
     private int calcularDias(Prestamo prestamo, int hoy) {
         return hoy - prestamo.getDiaInicio();
+    }
+
+    private double calcularMulta(int dias) {
+        double multa = 0;
+        if (dias > Prestamo.DIAS_SIN_MULTA) {
+            multa = (dias - Prestamo.DIAS_SIN_MULTA) * Prestamo.MULTA_POR_DIA;
+            if (multa > Prestamo.MULTA_MAXIMA) {
+                multa = Prestamo.MULTA_MAXIMA;
+            }
+        }
+        return multa;
     }
 
     public boolean esNovedad(Libro libro) {
@@ -103,13 +108,7 @@ public class Biblioteca {
         double multasPendientes = 0;
         for (Prestamo prestamo : prestamos) {
             int dias = calcularDias(prestamo, hoy);
-            double multa = 0;
-            if (dias > Prestamo.DIAS_SIN_MULTA) {
-                multa = (dias - Prestamo.DIAS_SIN_MULTA) * Prestamo.MULTA_POR_DIA;
-                if (multa > Prestamo.MULTA_MAXIMA) {
-                    multa = Prestamo.MULTA_MAXIMA;
-                }
-            }
+            double multa = calcularMulta(dias);
             multasPendientes = multasPendientes + multa;
             System.out.println(prestamo.getLibro().getTitulo() + " | " + prestamo.getSocio().getNombre() + " " + prestamo.getSocio().getApellidos()
                     + " | " + dias + " dias | multa: " + multa);
