@@ -1,5 +1,7 @@
 public class Libro {
 
+    public static final int ANYO_NOVEDAD = 2025;
+
     private String titulo;
     private String autor;
     private String isbn;

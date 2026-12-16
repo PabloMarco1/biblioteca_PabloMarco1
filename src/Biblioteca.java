@@ -78,7 +78,7 @@ public class Biblioteca {
     }
 
     public boolean esNovedad(Libro libro) {
-        return libro.getAnyo() >= 2025;
+        return libro.getAnyo() >= Libro.ANYO_NOVEDAD;
     }
 
     public void informe(int hoy) {
