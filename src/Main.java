@@ -3,15 +3,26 @@
 @SuppressWarnings("MagicNumber")
 public class Main {
 
-    public static void main(String[] args) {
-        Biblioteca biblioteca = new Biblioteca("Biblioteca Municipal de Xabia");
+    private static Biblioteca biblioteca;
+    private static Libro quijote;
+    private static Libro sombraDelViento;
+    private static Libro manolitoGafotas;
+    private static Libro dragonDeXabia;
+    private static Libro codigoLimpio;
+    private static Libro maresMarinaAlta;
+    private static Socio ana;
+    private static Socio leo;
+    private static Socio nuria;
 
-        Libro quijote = new Libro("El Quijote", "Miguel de Cervantes", "978-84-376-0494-7", 1605);
-        Libro sombraDelViento = new Libro("La sombra del viento", "Carlos Ruiz Zafon", "978-84-08-04364-5", 2001);
-        Libro manolitoGafotas = new Libro("Manolito Gafotas", "Elvira Lindo", "978-84-204-4808-1", 1994);
-        Libro dragonDeXabia = new Libro("El dragon de Xabia", "Marta Sendra", "978-84-123-4567-0", 2025);
-        Libro codigoLimpio = new Libro("Codigo limpio", "Robert C. Martin", "978-84-415-3210-6", 2012);
-        Libro maresMarinaAlta = new Libro("Mares de la Marina Alta", "Pere Llorca", "978-84-999-0001-2", 2026);
+    public static void main(String[] args) {
+        biblioteca = new Biblioteca("Biblioteca Municipal de Xabia");
+
+        quijote = new Libro("El Quijote", "Miguel de Cervantes", "978-84-376-0494-7", 1605);
+        sombraDelViento = new Libro("La sombra del viento", "Carlos Ruiz Zafon", "978-84-08-04364-5", 2001);
+        manolitoGafotas = new Libro("Manolito Gafotas", "Elvira Lindo", "978-84-204-4808-1", 1994);
+        dragonDeXabia = new Libro("El dragon de Xabia", "Marta Sendra", "978-84-123-4567-0", 2025);
+        codigoLimpio = new Libro("Codigo limpio", "Robert C. Martin", "978-84-415-3210-6", 2012);
+        maresMarinaAlta = new Libro("Mares de la Marina Alta", "Pere Llorca", "978-84-999-0001-2", 2026);
         biblioteca.addLibro(quijote);
         biblioteca.addLibro(sombraDelViento);
         biblioteca.addLibro(manolitoGafotas);
@@ -19,9 +30,9 @@ public class Main {
         biblioteca.addLibro(codigoLimpio);
         biblioteca.addLibro(maresMarinaAlta);
 
-        Socio ana = new Socio("Ana", "Garcia Pons", "11111111A", new Contacto("600111222", "ana@correo.es"), 34);
-        Socio leo = new Socio("Leo", "Marti Ferrer", "22222222B", new Contacto("600333444", "leo@correo.es"), 11);
-        Socio nuria = new Socio("Nuria", "Bolufer Vives", "33333333C", new Contacto("600555666", "nuria@correo.es"), 52);
+        ana = new Socio("Ana", "Garcia Pons", "11111111A", new Contacto("600111222", "ana@correo.es"), 34);
+        leo = new Socio("Leo", "Marti Ferrer", "22222222B", new Contacto("600333444", "leo@correo.es"), 11);
+        nuria = new Socio("Nuria", "Bolufer Vives", "33333333C", new Contacto("600555666", "nuria@correo.es"), 52);
         biblioteca.addSocio(ana);
         biblioteca.addSocio(leo);
         biblioteca.addSocio(nuria);
