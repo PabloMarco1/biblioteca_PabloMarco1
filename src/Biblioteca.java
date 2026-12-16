@@ -33,7 +33,7 @@ public class Biblioteca {
     public boolean prestar(Libro l, Socio s, int dia) {
         int cont = 0;
         for (Prestamo p : prestamos) {
-            if (p.getS().getDni().equals(s.getDni())) {
+            if (p.getSocio().getDni().equals(s.getDni())) {
                 cont++;
             }
         }
@@ -54,7 +54,7 @@ public class Biblioteca {
     public double devolver(Libro l, int hoy) {
         Prestamo enc = null;
         for (Prestamo p : prestamos) {
-            if (p.getL() == l) {
+            if (p.getLibro() == l) {
                 enc = p;
             }
         }
@@ -63,7 +63,7 @@ public class Biblioteca {
             return 0;
         }
         // calcular multa
-        int x = hoy - enc.getD();
+        int x = hoy - enc.getDiaInicio();
         double m = 0;
         if (x > 15) {
             m = (x - 15) * 0.25;
@@ -101,7 +101,7 @@ public class Biblioteca {
         double total = 0;
         for (Prestamo p : prestamos) {
             // calcular multa
-            int x = hoy - p.getD();
+            int x = hoy - p.getDiaInicio();
             double m = 0;
             if (x > 15) {
                 m = (x - 15) * 0.25;
@@ -110,7 +110,7 @@ public class Biblioteca {
                 }
             }
             total = total + m;
-            System.out.println(p.getL().getTitulo() + " | " + p.getS().getNombre() + " " + p.getS().getApellidos()
+            System.out.println(p.getLibro().getTitulo() + " | " + p.getSocio().getNombre() + " " + p.getSocio().getApellidos()
                     + " | " + x + " dias | multa: " + m);
         }
         System.out.println("Multas pendientes: " + total);
