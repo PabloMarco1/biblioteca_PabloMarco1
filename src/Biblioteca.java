@@ -37,7 +37,7 @@ public class Biblioteca {
                 prestamosDelSocio++;
             }
         }
-        if (libro.isPrestado() == true) {
+        if (libro.isPrestado()) {
             System.out.println("ERROR: " + libro.getTitulo() + " ya esta prestado");
             return false;
         }
