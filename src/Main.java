@@ -1,5 +1,12 @@
 // Los números de Main son datos de ejemplo (años, días, edades), no reglas de la biblioteca:
 // no se convierten en constantes y se suprime aquí el aviso de número mágico.
+/**
+ * Programa de prueba de la biblioteca. Crea libros y socios de ejemplo, hace
+ * préstamos y devoluciones, busca un libro y muestra el informe.
+ *
+ * @author Pablo Marco Kenyon
+ * @version 1.0
+ */
 @SuppressWarnings("MagicNumber")
 public class Main {
 
@@ -14,6 +21,11 @@ public class Main {
     private static Socio leo;
     private static Socio nuria;
 
+    /**
+     * Ejecuta la prueba completa y muestra el informe del día 50.
+     *
+     * @param args no se usan
+     */
     public static void main(String[] args) {
         biblioteca = new Biblioteca("Biblioteca Municipal de Xabia");
 

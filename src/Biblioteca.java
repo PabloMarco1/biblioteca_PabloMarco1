@@ -1,6 +1,13 @@
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Biblioteca con sus libros, sus socios, los préstamos que están activos
+ * y las devoluciones que ya se han hecho.
+ *
+ * @author Pablo Marco Kenyon
+ * @version 1.0
+ */
 public class Biblioteca {
 
     private String nombre;
@@ -9,18 +16,39 @@ public class Biblioteca {
     private List<Prestamo> prestamos = new ArrayList<>();
     private List<Prestamo> historico = new ArrayList<>();
 
+    /**
+     * Crea una biblioteca vacía, sin libros ni socios.
+     *
+     * @param nombre nombre de la biblioteca, que sale en el informe
+     */
     public Biblioteca(String nombre) {
         this.nombre = nombre;
     }
 
+    /**
+     * Añade un libro a la biblioteca.
+     *
+     * @param libro libro que se añade
+     */
     public void addLibro(Libro libro) {
         libros.add(libro);
     }
 
+    /**
+     * Añade un socio a la biblioteca.
+     *
+     * @param socio socio que se añade
+     */
     public void addSocio(Socio socio) {
         socios.add(socio);
     }
 
+    /**
+     * Busca un libro por su título. El título tiene que ser exactamente igual.
+     *
+     * @param titulo título que se busca
+     * @return el libro con ese título, o null si no hay ninguno
+     */
     public Libro buscarPorTitulo(String titulo) {
         for (Libro libro : libros) {
             if (libro.getTitulo().equals(titulo)) {
@@ -30,6 +58,16 @@ public class Biblioteca {
         return null;
     }
 
+    /**
+     * Presta un libro a un socio. No se presta si el libro ya está prestado
+     * o si el socio ya tiene su máximo de libros. En esos casos se muestra
+     * un mensaje de error.
+     *
+     * @param libro libro que se quiere prestar
+     * @param socio socio que se lo lleva
+     * @param dia   día del préstamo
+     * @return true si se ha prestado y false si no se ha podido
+     */
     public boolean prestar(Libro libro, Socio socio, int dia) {
         int prestamosDelSocio = 0;
         for (Prestamo prestamo : prestamos) {
@@ -51,6 +89,15 @@ public class Biblioteca {
         return true;
     }
 
+    /**
+     * Devuelve un libro prestado y calcula su multa. El préstamo pasa al
+     * histórico de devoluciones. Si el libro no estaba prestado se muestra
+     * un mensaje de error.
+     *
+     * @param libro libro que se devuelve
+     * @param hoy   día de la devolución
+     * @return la multa en euros, o 0 si el libro no estaba prestado
+     */
     public double devolver(Libro libro, int hoy) {
         Prestamo prestamoEncontrado = null;
         for (Prestamo prestamo : prestamos) {
@@ -71,6 +118,14 @@ public class Biblioteca {
         return multa;
     }
 
+    /**
+     * Muestra por pantalla el informe de la biblioteca en un día: cuántos libros
+     * hay disponibles y prestados, los préstamos activos con su multa, las
+     * novedades disponibles, cuántos socios son infantiles y adultos y
+     * cuántas devoluciones se han hecho.
+     *
+     * @param hoy día del informe, que se usa para calcular las multas
+     */
     public void informe(int hoy) {
         imprimirCabecera(hoy);
         imprimirLibros();
