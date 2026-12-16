@@ -121,7 +121,7 @@ public class Biblioteca {
         int infantiles = 0;
         int adultos = 0;
         for (Socio socio : socios) {
-            if (socio.getEdad() < 14) {
+            if (socio.getEdad() < Socio.EDAD_ADULTO) {
                 infantiles++;
             } else {
                 adultos++;
