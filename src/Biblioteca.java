@@ -76,17 +76,7 @@ public class Biblioteca {
         imprimirLibros();
         imprimirPrestamos(hoy);
         imprimirNovedades();
-        System.out.println("--- Socios ---");
-        int infantiles = 0;
-        int adultos = 0;
-        for (Socio socio : socios) {
-            if (socio.getEdad() < Socio.EDAD_ADULTO) {
-                infantiles++;
-            } else {
-                adultos++;
-            }
-        }
-        System.out.println("Infantiles: " + infantiles + " | Adultos: " + adultos);
+        imprimirSocios();
         System.out.println("Devoluciones registradas: " + historico.size());
     }
 
@@ -129,5 +119,19 @@ public class Biblioteca {
                 System.out.println(libro.getTitulo() + " (" + libro.getAutor() + ", " + libro.getAnyo() + ")");
             }
         }
+    }
+
+    private void imprimirSocios() {
+        System.out.println("--- Socios ---");
+        int infantiles = 0;
+        int adultos = 0;
+        for (Socio socio : socios) {
+            if (socio.getEdad() < Socio.EDAD_ADULTO) {
+                infantiles++;
+            } else {
+                adultos++;
+            }
+        }
+        System.out.println("Infantiles: " + infantiles + " | Adultos: " + adultos);
     }
 }
