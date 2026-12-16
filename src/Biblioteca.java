@@ -72,9 +72,7 @@ public class Biblioteca {
     }
 
     public void informe(int hoy) {
-        System.out.println("==============================");
-        System.out.println("INFORME " + nombre + " - dia " + hoy);
-        System.out.println("==============================");
+        imprimirCabecera(hoy);
         int disponibles = 0;
         int prestados = 0;
         for (Libro libro : libros) {
@@ -113,5 +111,11 @@ public class Biblioteca {
         }
         System.out.println("Infantiles: " + infantiles + " | Adultos: " + adultos);
         System.out.println("Devoluciones registradas: " + historico.size());
+    }
+
+    private void imprimirCabecera(int hoy) {
+        System.out.println("==============================");
+        System.out.println("INFORME " + nombre + " - dia " + hoy);
+        System.out.println("==============================");
     }
 }
